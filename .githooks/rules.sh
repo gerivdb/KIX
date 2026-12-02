@@ -1,13 +1,13 @@
 # .githooks/rules.sh - Auto-generated from multi-repo-governance.yaml
 # DO NOT EDIT MANUALLY - Run: python .githooks/generate_rules.py
-# Generated: 2026-10-12T23:35:51.875670
+# Generated: 2026-12-03T00:21:22.535445
 # BRGS Version: 3.0
-# Repository: fix/*
+# Repository: feat/*
 # IntentHash: 0xBRG_GENERATE_RULES_20260526
 
 BRGS_VERSION="3.0"
 GUARD_MODE="BLOCK"
-TARGET_REPO="fix/*"
+TARGET_REPO="feat/*"
 
 # Forbidden paths (pipe-separated globs)
 FORBIDDEN_PATHS="EPICS/|PRD/|ADR/|INTENTS/|SPEC/|docs/architecture/|config/schemas/|.githooks/|.kilocode/|.github/workflows/|.env|secrets.json|config/secrets.yaml|config/bdcp_config.yaml|config/security.yaml"
