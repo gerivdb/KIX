@@ -1,0 +1,50 @@
+# citizens.yaml — KIX
+# AI session context (RSS-v2.3)
+
+citizens:
+  - id: KIX-strate
+    name: KIX
+    stratum: L2-PLATFORM
+    profile: RESPONSABLE_STRATE
+    role: responsable_strate
+    status: active
+    intent_hash: 0xKIX_L2_PLATFORM_20261128
+    capabilities:
+      - runner_orchestration
+      - pid_management
+      - health_monitoring
+      - auto_remediation
+      - swarm_status_aggregation
+    dependencies:
+      - gerivdb/GOVERNANCE-HUB
+    bridges:
+      - A1: balise resolve / check-ref-integrity (GOVERNANCE-HUB)
+      - A2: delegation vers CTULU (N+3) pour l'exécution
+    daemons:
+      - id: kix-daemon
+        command: python src/kix_daemon.py --port 8800
+        working_dir: D:/DO/WEB/TOOLS/L2-PLATFORM/KIX
+        auto_restart: true
+        restart_delay: 30
+        max_restarts: 5
+        health_check: python scripts/check_pipeline_health.py
+        lock_file: .kilo/locks/kix_daemon.lock
+        log_file: logs/kix_daemon.log
+        window:
+          visible: false
+          hitl_required: false
+        deployment:
+          windows:
+            method: nssm
+            service_name: kix-daemon
+            auto_start: false
+    semantic_clusters:
+      - stratum_coordination
+      - pid_governance
+      - runner_orchestration
+      - l2_platform
+    search-skill-ref:
+      - id: windows-search-skill
+        path: D:/DO/WEB/TOOLS/L4-TOOLS/SKILLS/windows-search-skill/run.py
+      - id: everything-search-skill
+        path: D:/DO/WEB/TOOLS/L4-TOOLS/SKILLS/everything-search-skill/run.py
