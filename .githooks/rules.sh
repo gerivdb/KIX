@@ -1,6 +1,6 @@
 # .githooks/rules.sh - Auto-generated from multi-repo-governance.yaml
 # DO NOT EDIT MANUALLY - Run: python .githooks/generate_rules.py
-# Generated: 2026-12-03T00:23:55.812042
+# Generated: 2026-12-03T01:06:12.906703
 # BRGS Version: 3.0
 # Repository: feat/*
 # IntentHash: 0xBRG_GENERATE_RULES_20260526
