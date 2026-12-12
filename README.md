@@ -625,3 +625,7 @@ curl http://localhost:8800/health/l3
 - **CTULU** : PRD-MOC-CTULU-CROSS-REPO-N243-KIX-INTEGRATION-20260929.md 
 - **BRAIN** : PRD-MOC-BRAIN-CROSS-REPO-N243-KIX-INTEGRATION-20260929.md 
 
+## Consultation de DAX
+
+Conformément à l'ADR-0218, KIX consulte nativement la base DAX `D:\DO\WEB\TOOLS\L1-INFRA\DAX\data\skills_database.db` avant tout lancement de runner (vérification qu'un skill existant couvre déjà le besoin, preuves d'exécution WAL 0x243). Aucun runner n'est démarré sans vérification préalable dans DAX.
+
